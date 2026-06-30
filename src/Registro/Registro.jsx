@@ -13,14 +13,17 @@ const Registro = (props) => {
             <tr>
            <th>
            
-           <br/>
-           {props.vista.id}
-           <br/>
-            {props.vista.name}
+                <details>
+        <summary> {props.vista.name}</summary>
+          {props.vista.id}        
             <br/>
             {props.vista.age}
             <br/>
             {props.vista.address}
+        </details>
+
+           <br/>
+         
            </th> 
             </tr>
             

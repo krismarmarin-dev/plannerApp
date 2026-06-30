@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Registro from "../Registro/Registro";
 
-const Connection = () => {
+const Connection = (props) => {
   const [vista, setvista] = useState([]);
 
   useEffect(() => {

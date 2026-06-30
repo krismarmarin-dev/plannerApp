@@ -5,8 +5,12 @@ import Formulario from "./Formulario/Formulario"
 
 import './App.css';
 
-const App = () => {
+const App = (props) => {
   const [vista, setVista] = useState("");
+
+  function submitForm(vista){
+    setVista(vista)
+  }
 
   return (
     <>
@@ -18,8 +22,8 @@ const App = () => {
           Calculadora
         </button>
 
-        <button className="btn " onClick={() => setVista("agenda")}>
-          Agenda Disponible
+        <button className="btn " onClick={() => setVista("Alumnos")}>
+          Alumnos
         </button>
 
         <button className="btn " onClick={() => setVista("citas")}>
@@ -44,7 +48,7 @@ const App = () => {
 
       {vista === "calculadora" && <CalculatorPiano />}
 
-      {vista === "agenda" && <Connection />}
+      {vista === "Alumnos" && <Connection />}
 
       {vista === "citas" && <h2>Citas</h2>}
 
@@ -52,7 +56,7 @@ const App = () => {
 
       {vista === "recursos" && <h2>Recursos</h2>}
 
-      {vista === "formulario" && <Formulario/>}
+      {vista === "formulario" && <Formulario submitForm={submitForm}/>}
       </>
   )
 }

@@ -1,4 +1,6 @@
 import { useState } from "react";
+import Connection from "../Connection/Connection";
+import Registro from "../Registro/Registro";
 import App from "../App";
 
 const Formulario = () => {
@@ -31,7 +33,7 @@ const [vista, setVista] = useState([]);
   <div className="col-md-6">
     <label htmlFor="htmlFor" className="form-label">Direccion</label>
     <input type="text" className="form-control" id="validationCustom03" required></input>
-    <div className="invalid-feedback">
+    <div className="invalid-feedback" id="invalid-feedback">
       Please provide a valid city.
     </div>
   </div>
@@ -52,7 +54,7 @@ const [vista, setVista] = useState([]);
 {/* --------------------------FECHA DE INICIO----------------------- */}
 <div>
     <div className="invalid-feedback">
-      Please select a valid state.
+      Por favor seleccione una Fecha.
     </div>
   </div>
   <div className="col-md-3">
@@ -76,47 +78,47 @@ const [vista, setVista] = useState([]);
     </div>
   </div>
   <div className="col-12">
-    <button className="btn btn-primary" onClick={submitForm(event)} type="submit" >Submit form</button>
+    <button className="btn btn-primary" onClick={submitForm} type="button" >Submit form</button>
   </div>
 </form>
     
   );
-};
-
-function submitForm(event){
-    console.log(event);
-  console.log(event.target);
-
-// Example starter JavaScript for disabling form submissions if there are invalid fields
-(() => {
-  'use strict'
-
-  // Fetch all the forms we want to apply custom Bootstrap validation styles to
-  const forms = document.querySelectorAll('.needs-validation')
-
-  // Loop over them and prevent submission
-  Array.from(forms).forEach(form => {
-    form.addEventListener('submit', event => {
-      if (!form.checkValidity()) {
-        event.preventDefault()
-        event.stopPropagation()
-      }
-
-      
-      form.classList.add('was-validated')
-    }, false)
 
 
+
+function submitForm(){
+ 
+  console.log("submit btn");
+
+
+ const listOfvista =
+     vista.map(
+        vista => <Registro key={vista.id} vista={vista}></Registro>
+     )
+
+     
+          console.log("POST YAY");
 
     let formName = document.getElementById("validationCustom01").value;
     let formAge = document.getElementById("validationCustom02").value; 
     let formAddress = document.getElementById("validationCustom03").value;
+    let formSchedule = document.getElementById("validationCustom04").value;
   
-    let newUser = ({ id: vista.length + 1
+     if (!formName || !formAge || !formAddress || !formSchedule) {
+
+      console.log("Rellene los campos");
+      
+      let aviso = document.getElementsByClassName("invalid-feedback").value;
+      
+      
+     }
+
+     
+    let newUser = ({ id: listOfvista.length + 1
                 , name: formName
                 , age: formAge
                 , address : formAddress
-                
+                , schedule: formSchedule
                 }
             );
 
@@ -127,26 +129,20 @@ function submitForm(event){
             ]
         )
 
+    
         console.log(newUser);
     let xhr = new XMLHttpRequest();
-         
-    let newUserJSON = JSON.parse(newUser);
-
-                 xhr.open("POST", "http://localhost:8080/apicurso/planners", true);
-                xhr.setRequestHeader("Content-Type", "application/json");
-                xhr.send(JSON.stringify(newUserJSON));
-                
-   
-                console.log("POST YAY");
-
-
-        console.log(newUser);
+ 
+           xhr.open("POST", "http://localhost:8080/apicurso/newPlanners", true);
+           xhr.setRequestHeader("Content-Type", "application/json");
+           xhr.send(JSON.stringify(newUser));                
         
+      
     
     
-  }, [])
-})()
+
    
+}
 }
 
 
